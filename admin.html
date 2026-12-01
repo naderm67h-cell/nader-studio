@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Nader Studio</title>
+<style>
+:root{--bg:#f4efe6;--ink:#26211d;--mute:#6d645c;--line:#e5dccd;--card:#fffdf9;--gold:linear-gradient(135deg,#e2cd96,#c2a46a);--ok:#2f6a46;--bad:#a33a3a;--warn:#9a6b12;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font:500 1.5rem/1.2 Georgia,"Times New Roman",serif;margin:0}
+h2{font:500 1.2rem/1.3 Georgia,serif;margin:0 0 4px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 14px}
+.tabs{display:flex;gap:8px;margin:0 0 16px}
+.tab{flex:1;padding:12px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer}
+.tab.on{background:var(--gold);border-color:transparent}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:12px 22px;font:inherit;cursor:pointer}
+.btn.ghost{background:#fff;border:1px solid var(--line)}
+.btn.sm{padding:8px 16px;font-size:.9rem}
+.btn.danger{background:#fff;border:1px solid #e0b4b4;color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.code{font:600 1.25rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
+.meta{color:var(--mute);font-size:.92rem;margin:4px 0}
+.chip{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.8rem;border:1px solid var(--line);background:#fff}
+.chip.on{color:var(--ok);border-color:#b9d8c6;background:#f1faf4}.chip.off{color:var(--bad);border-color:#e6bcbc;background:#fdf3f3}.chip.warn{color:var(--warn);border-color:#e4cf9d;background:#fff9ea}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.sw{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.92rem}
+.sw input{position:absolute;opacity:0}
+.sw i{width:46px;height:26px;border-radius:99px;background:#cfc6b6;position:relative;transition:.15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}
+.sw input:checked+i{background:#4c9a6a}.sw input:checked+i::after{left:23px}
+.sw input:focus-visible+i{outline:2px solid #26211d;outline-offset:2px}
+label.f{display:block;font-size:.9rem;margin:0 0 12px;color:var(--mute)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;min-width:0;max-width:100%;margin-top:4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--bad);font-size:.92rem;margin:6px 0}.ok{color:var(--ok);font-size:.92rem}
+.sheet{position:fixed;inset:0;background:rgba(20,14,10,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.pn{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.sheet{align-items:center}.pn{border-radius:24px}}
+.login{max-width:420px;margin:12vh auto 0}
+.tst{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#1c1815;color:#fff;padding:10px 18px;border-radius:99px;z-index:90;font-size:.92rem;max-width:90vw;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal .w{text-align:center;font-size:.78rem;color:var(--mute);padding-bottom:2px}
+.day{aspect-ratio:1;min-height:42px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;position:relative;cursor:pointer;padding:0}
+.day.blk{background:#fbe9e9;border-color:#e6bcbc;color:var(--bad);font-weight:600}.day.sel{background:var(--gold);border-color:transparent;color:var(--ink)}.day.past{opacity:.35;cursor:default}
+.day .dot{position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--ok)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--mute);margin:10px 0 0}.lg b{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.92rem;margin-top:8px}.kv span:nth-child(odd){color:var(--mute)}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<script src="config.js"></script>
+<script>
+/* ===== Connection settings: filled in once. These two values are public by design. =====
+   Never put the "service_role" / secret key here. */
+var CONFIG=window.SUPABASE_CONFIG||{url:"",key:""};
+
+function h(tag,props){var e=document.createElement(tag);props=props||{};for(var k in props){var v=props[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,"");else e.setAttribute(k,v)}
+for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;e.appendChild(typeof c==="string"?document.createTextNode(c):c)}return e}
+var app=document.getElementById("app"),S=null,cfgLS=null,tabNow="codes",codes=[],books=[],toastT;
+try{S=JSON.parse(localStorage.getItem("adm_s")||"null");cfgLS=JSON.parse(localStorage.getItem("adm_cfg")||"null")}catch(e){}
+function base(){return String((CONFIG.url||(cfgLS&&cfgLS.url)||"")).replace(/\/+$/,"")}
+function key(){return CONFIG.key||(cfgLS&&cfgLS.key)||""}
+function toast(m){var t=document.querySelector(".tst")||document.body.appendChild(h("div",{class:"tst"}));t.textContent=m;t.style.display="block";clearTimeout(toastT);toastT=setTimeout(function(){t.style.display="none"},3200)}
+function money(n){return Number(n||0).toLocaleString("en-US")}
+function fmtDT(v){return v?new Date(v).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}):"—"}
+function p2(n){return String(n).padStart(2,"0")}
+function toLocalInput(v){if(!v)return "";var d=new Date(v);return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes())}
+function errMsg(j,st){var c=j&&j.code,m=(j&&(j.message||j.msg||j.error_description))||("Error "+st);
+if(c==="23505")return "This code already exists.";if(c==="23514")return "A value is out of range (the discount cap can't be more than 1000).";if(c==="42501")return "You don't have permission to do that.";return m}
+
+/* ---------- auth + api (plain fetch to Supabase, no secret keys) ---------- */
+function saveSession(j){S={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+(j.expires_in||3600)*1000-30000,email:(j.user&&j.user.email)||(S&&S.email)||""};localStorage.setItem("adm_s",JSON.stringify(S))}
+function logout(){S=null;localStorage.removeItem("adm_s");render()}
+async function authCall(grant,body){var r=await fetch(base()+"/auth/v1/token?grant_type="+grant,{method:"POST",headers:{apikey:key(),"Content-Type":"application/json"},body:JSON.stringify(body)});var j=await r.json().catch(function(){return {}});if(!r.ok)throw new Error(j.error_description||j.msg||j.message||"Login failed");return j}
+async function refreshSession(){if(!S||!S.refresh_token)throw new Error("expired");try{saveSession(await authCall("refresh_token",{refresh_token:S.refresh_token}))}catch(e){logout();throw new Error("Session expired, please sign in again.")}}
+async function call(path,opt){opt=opt||{};if(S&&Date.now()>S.expires_at)await refreshSession();
+var hd={apikey:key(),Authorization:"Bearer "+S.access_token,"Content-Type":"application/json"};for(var k in (opt.headers||{}))hd[k]=opt.headers[k];
+var r=await fetch(base()+path,{method:opt.method||"GET",headers:hd,body:opt.body!==undefined?JSON.stringify(opt.body):undefined});
+if(r.status===401&&!opt.retried){opt.retried=true;await refreshSession();return call(path,opt)}
+var j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(errMsg(j,r.status));return j}
+function rest(p,o){return call("/rest/v1/"+p,o)}
+
+/* ---------- screens ---------- */
+function render(){app.textContent="";if(!base()||!key())return setup();if(!S)return loginScreen();main()}
+function setup(){var u=h("input",{type:"url",placeholder:"https://xxxx.supabase.co",autocomplete:"off"}),k=h("input",{type:"text",placeholder:"anon / publishable key",autocomplete:"off"});
+app.appendChild(h("div",{class:"login card"},h("h1",{text:"Connect to Supabase"}),h("p",{class:"meta",text:"Paste your Project URL and the anon (publishable) key. Never paste the secret / service_role key."}),
+h("label",{class:"f"},"Project URL",u),h("label",{class:"f"},"anon / publishable key",k),
+h("button",{class:"btn",onclick:function(){if(!/^https:\/\//.test(u.value.trim())||!k.value.trim()){toast("Enter both values");return}if(/service_role|sb_secret/i.test(k.value)){toast("That looks like a secret key. Use the anon/publishable key.");return}
+cfgLS={url:u.value.trim(),key:k.value.trim()};localStorage.setItem("adm_cfg",JSON.stringify(cfgLS));render()}},"Save")))}
+function loginScreen(){var em=h("input",{type:"email",autocomplete:"username",required:true}),pw=h("input",{type:"password",autocomplete:"current-password",required:true}),er=h("div",{class:"err"}),bt=h("button",{class:"btn",type:"submit"},"Sign in");
+var f=h("form",{onsubmit:async function(ev){ev.preventDefault();er.textContent="";bt.disabled=true;try{saveSession(await authCall("password",{email:em.value.trim(),password:pw.value}));S.email=em.value.trim();localStorage.setItem("adm_s",JSON.stringify(S));
+var a=await rest("admins?select=user_id");if(!a||!a.length){S=null;localStorage.removeItem("adm_s");throw new Error("This account is not an admin.")}render()}catch(e){er.textContent=e.message;S=null;localStorage.removeItem("adm_s")}bt.disabled=false}},
+h("label",{class:"f"},"Email",em),h("label",{class:"f"},"Password",pw),er,bt);
+app.appendChild(h("div",{class:"login card"},h("h1",{text:"Admin sign in"}),h("p",{class:"meta",text:"Nader Studio · promo codes and bookings"}),f))}
+function main(){app.appendChild(h("div",{class:"top"},h("h1",{text:"Admin"}),h("div",{class:"row"},h("span",{class:"meta",text:S.email||""}),h("button",{class:"btn ghost sm",onclick:logout},"Sign out"))));
+app.appendChild(h("div",{class:"tabs"},h("button",{class:"tab"+(tabNow==="codes"?" on":""),onclick:function(){tabNow="codes";render()}},"Promo codes"),h("button",{class:"tab"+(tabNow==="books"?" on":""),onclick:function(){tabNow="books";render()}},"Bookings"),h("button",{class:"tab"+(tabNow==="days"?" on":""),onclick:function(){tabNow="days";render()}},"Days off")));
+var box=h("div",{id:"box"});app.appendChild(box);box.appendChild(h("p",{class:"empty",text:"Loading…"}));(tabNow==="codes"?loadCodes:tabNow==="books"?loadBooks:loadDays)(box)}
+
+/* ---------- promo codes ---------- */
+function stat(c){var n=Date.now();if(!c.active)return["Inactive","off"];if(c.starts_at&&n<Date.parse(c.starts_at))return["Scheduled","warn"];if(c.ends_at&&n>Date.parse(c.ends_at))return["Expired","off"];if(c.max_uses!=null&&c.used_count>=c.max_uses)return["Used up","off"];return["Active","on"]}
+async function loadCodes(box){try{codes=await rest("promo_codes?select=*&order=created_at.desc")}catch(e){box.textContent="";box.appendChild(h("p",{class:"err",text:e.message}));return}
+box.textContent="";box.appendChild(h("div",{class:"row",style:"margin-bottom:12px"},h("h2",{text:codes.length+" code"+(codes.length===1?"":"s")}),h("button",{class:"btn",onclick:function(){codeForm(null)}},"+ New code")));
+if(!codes.length)box.appendChild(h("p",{class:"empty",text:"No promo codes yet. Tap “New code”."}));
+codes.forEach(function(c){var st=stat(c),tg=h("input",{type:"checkbox",role:"switch","aria-label":"Active"});tg.checked=!!c.active;
+tg.addEventListener("change",async function(){tg.disabled=true;try{await rest("promo_codes?id=eq."+c.id,{method:"PATCH",body:{active:tg.checked}});toast(tg.checked?"Code is ON":"Code is OFF");render()}catch(e){tg.checked=!tg.checked;toast(e.message)}tg.disabled=false});
+box.appendChild(h("div",{class:"card"},h("div",{class:"row"},h("div",{class:"code",text:c.code}),h("span",{class:"chip "+st[1],text:st[0]})),
+h("div",{class:"meta",text:Number(c.percent)+"% off · max "+money(c.max_discount)+" EGP"}),
+h("div",{class:"kv"},h("span",{text:"Starts"}),h("span",{text:fmtDT(c.starts_at)}),h("span",{text:"Ends"}),h("span",{text:fmtDT(c.ends_at)}),h("span",{text:"Used"}),h("span",{text:c.used_count+" / "+(c.max_uses==null?"unlimited":c.max_uses)}),c.note?h("span",{text:"Note"}):null,c.note?h("span",{text:c.note}):null),
+h("div",{class:"acts"},h("label",{class:"sw"},tg,h("i"),"Active"),h("button",{class:"btn ghost sm",onclick:function(){codeForm(c)}},"Edit"),h("button",{class:"btn danger sm",onclick:async function(){if(!confirm("Delete "+c.code+"? Past bookings keep their record."))return;try{await rest("promo_codes?id=eq."+c.id,{method:"DELETE"});toast("Deleted");render()}catch(e){toast(e.message)}}},"Delete"))))})}
+function sheet(content){var o=h("div",{class:"sheet",onclick:function(e){if(e.target===o)o.remove()}},h("div",{class:"pn"},content));document.body.appendChild(o);return o}
+function codeForm(c){var isNew=!c,code=h("input",{type:"text",value:c?c.code:"",autocapitalize:"characters",autocomplete:"off",maxlength:30,placeholder:"MOHAMED25"}),
+pct=h("input",{type:"number",inputmode:"decimal",step:"0.5",min:"0.5",max:"100",value:c?Number(c.percent):"",placeholder:"25"}),
+mx=h("input",{type:"number",inputmode:"numeric",min:"1",max:"1000",value:c?Number(c.max_discount):1000}),
+st=h("input",{type:"datetime-local",value:c?toLocalInput(c.starts_at):""}),en=h("input",{type:"datetime-local",value:c?toLocalInput(c.ends_at):""}),
+unl=h("input",{type:"checkbox"}),mu=h("input",{type:"number",inputmode:"numeric",min:"1",step:"1",value:c&&c.max_uses!=null?c.max_uses:"",placeholder:"e.g. 20"}),
+act=h("input",{type:"checkbox"}),note=h("input",{type:"text",value:c&&c.note||"",maxlength:120,placeholder:"optional"}),er=h("div",{class:"err"}),sv=h("button",{class:"btn",type:"submit"},isNew?"Create code":"Save changes");
+unl.checked=!c||c.max_uses==null;mu.disabled=unl.checked;act.checked=c?!!c.active:true;
+unl.addEventListener("change",function(){mu.disabled=unl.checked;if(unl.checked)mu.value=""});
+var o;var f=h("form",{novalidate:true,onsubmit:async function(ev){ev.preventDefault();er.textContent="";
+var cv=code.value.trim().toUpperCase(),p=parseFloat(pct.value),m=parseFloat(mx.value);
+if(!/^[A-Z0-9_-]{3,30}$/.test(cv))return er.textContent="Code: 3 to 30 letters, numbers, - or _.";
+if(!(p>0&&p<=100))return er.textContent="Discount % must be between 0.5 and 100.";
+if(!(m>0&&m<=1000))return er.textContent="Maximum discount must be between 1 and 1000 EGP.";
+var sI=st.value?new Date(st.value).toISOString():null,eI=en.value?new Date(en.value).toISOString():null;
+if(sI&&eI&&Date.parse(eI)<=Date.parse(sI))return er.textContent="The end must be after the start.";
+var uses=null;if(!unl.checked){uses=parseInt(mu.value,10);if(!(uses>0))return er.textContent="Enter the number of uses, or tick Unlimited.";if(c&&uses<c.used_count)return er.textContent="Already used "+c.used_count+" times, so the limit can't be lower."}
+var body={code:cv,percent:p,max_discount:m,active:act.checked,starts_at:sI,ends_at:eI,max_uses:uses,note:note.value.trim()||null};
+sv.disabled=true;try{if(isNew)await rest("promo_codes",{method:"POST",body:body,headers:{Prefer:"return=representation"}});else await rest("promo_codes?id=eq."+c.id,{method:"PATCH",body:body});o.remove();toast(isNew?"Code created":"Saved");render()}catch(e){er.textContent=e.message}sv.disabled=false}},
+h("h2",{text:isNew?"New promo code":"Edit "+c.code}),h("p",{class:"meta",text:"Times are in your device's local time."}),
+h("label",{class:"f"},"Code",code),h("div",{class:"two"},h("label",{class:"f"},"Discount %",pct),h("label",{class:"f"},"Max discount (EGP, up to 1000)",mx)),
+h("label",{class:"f"},"Starts (optional)",st),h("label",{class:"f"},"Ends (optional)",en),
+h("div",{class:"two"},h("label",{class:"f"},"Allowed uses",mu),h("label",{class:"sw",style:"margin-top:26px"},unl,h("i"),"Unlimited")),
+h("label",{class:"f"},"Note",note),h("label",{class:"sw",style:"margin:4px 0 14px"},act,h("i"),"Active"),er,
+h("div",{class:"acts"},sv,h("button",{class:"btn ghost",type:"button",onclick:function(){o.remove()}},"Cancel")));
+o=sheet(f)}
+
+/* ---------- bookings ---------- */
+async function loadBooks(box){try{books=await rest("bookings?select=*&order=created_at.desc&limit=150")}catch(e){box.textContent="";box.appendChild(h("p",{class:"err",text:e.message}));return}
+box.textContent="";box.appendChild(h("div",{class:"row",style:"margin-bottom:12px"},h("h2",{text:books.length+" booking"+(books.length===1?"":"s")}),h("button",{class:"btn ghost sm",onclick:render},"Refresh")));
+if(!books.length)box.appendChild(h("p",{class:"empty",text:"No bookings yet."}));
+books.forEach(function(b){var cls=b.status==="confirmed"?"on":b.status==="cancelled"?"off":"warn",d=String(b.phone||"").replace(/\D/g,""),wa=d.charAt(0)==="0"?"20"+d.slice(1):d;
+var kv=[["Date",b.event_date||"—"],["Phone",null],["Where",[b.governorate,b.venue].filter(Boolean).join(" · ")||"—"],["Package",b.package_name||"—"],["Add-ons",b.addons||"—"],["Transport",money(b.transport)],["Promo",b.promo_code?b.promo_code+" (−"+money(b.discount)+")":"—"],["Total",money(b.total)+" EGP"],["Deposit",b.deposit!=null?money(b.deposit)+" · left "+money(Math.max(b.total-b.deposit,0)):"—"],["Notes",b.notes||"—"],["Received",fmtDT(b.created_at)]];
+var grid=h("div",{class:"kv"});kv.forEach(function(r){grid.appendChild(h("span",{text:r[0]}));grid.appendChild(r[0]==="Phone"?h("span",{},h("a",{href:"tel:"+d,text:b.phone||"—"})," · ",h("a",{href:"https://wa.me/"+wa,target:"_blank",rel:"noopener",text:"WhatsApp"})):h("span",{text:r[1]}))});
+var acts=h("div",{class:"acts"});
+if(b.status==="new")acts.appendChild(h("button",{class:"btn sm",onclick:function(){setStatus(b,"confirmed")}},"Confirm"));
+if(b.status!=="cancelled")acts.appendChild(h("button",{class:"btn danger sm",onclick:function(){if(confirm("Cancel this booking?"+(b.promo_code?" The promo code use will be given back.":"")))setStatus(b,"cancelled")}},"Cancel booking"));
+box.appendChild(h("div",{class:"card"},h("div",{class:"row"},h("div",{},h("div",{class:"code",text:String(b.id).slice(0,8).toUpperCase()}),h("div",{class:"meta",text:(b.groom||"")+" & "+(b.bride||"")})),h("span",{class:"chip "+cls,text:b.status})),grid,acts))})}
+async function setStatus(b,s){try{await call("/rest/v1/rpc/set_booking_status",{method:"POST",body:{p_id:b.id,p_status:s}});toast(s==="cancelled"?"Booking cancelled":"Booking confirmed");render()}catch(e){toast(e.message)}}
+
+/* ---------- days off (blocked dates) ---------- */
+var dMonth=new Date(),dSel=[],blockedMap={},bookedMap={};
+function ymd(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+async function loadDays(box){var y=dMonth.getFullYear(),m=dMonth.getMonth(),first=ymd(new Date(y,m,1)),last=ymd(new Date(y,m+1,0));
+try{var bl=await rest("blocked_dates?select=day,reason&day=gte."+first+"&day=lte."+last+"&order=day"),bk=await rest("bookings?select=event_date,status&event_date=gte."+first+"&event_date=lte."+last+"&status=neq.cancelled");
+blockedMap={};bl.forEach(function(r){blockedMap[r.day]=r.reason||""});bookedMap={};bk.forEach(function(r){bookedMap[r.event_date]=(bookedMap[r.event_date]||0)+1})}
+catch(e){box.textContent="";box.appendChild(h("p",{class:"err",text:e.message}));return}
+drawDays(box)}
+function drawDays(box){box.textContent="";var y=dMonth.getFullYear(),m=dMonth.getMonth(),today=ymd(new Date()),n=new Date(y,m+1,0).getDate(),off=new Date(y,m,1).getDay();
+var lim=new Date();lim.setMonth(lim.getMonth()+18);
+box.appendChild(h("div",{class:"row",style:"margin-bottom:10px"},h("button",{class:"btn ghost sm","aria-label":"Previous month",onclick:function(){dMonth=new Date(y,m-1,1);loadDays(box)}},"‹"),h("h2",{text:MON[m]+" "+y}),h("button",{class:"btn ghost sm","aria-label":"Next month",onclick:function(){if(new Date(y,m+1,1)>lim)return;dMonth=new Date(y,m+1,1);loadDays(box)}},"›")));
+var g=h("div",{class:"cal"});["Su","Mo","Tu","We","Th","Fr","Sa"].forEach(function(x){g.appendChild(h("div",{class:"w",text:x}))});
+for(var i=0;i<off;i++)g.appendChild(h("div"));
+var lo=dSel[0],hi=dSel[dSel.length-1];
+for(var d=1;d<=n;d++){(function(d){var k=y+"-"+p2(m+1)+"-"+p2(d),past=k<today,inSel=dSel.length&&k>=lo&&k<=hi,cls="day"+(k in blockedMap?" blk":"")+(inSel?" sel":"")+(past?" past":"");
+g.appendChild(h("button",{class:cls,type:"button","aria-label":k+(k in blockedMap?" blocked":""),onclick:function(){if(past)return;
+if(dSel.length===1&&dSel[0]!==k){dSel=[dSel[0],k].sort()}else dSel=[k];drawDays(box)}},String(d),bookedMap[k]?h("span",{class:"dot",title:bookedMap[k]+" booking(s)"}):null))})(d)}
+box.appendChild(h("div",{class:"card"},g,h("div",{class:"lg"},h("span",{},h("b",{style:"background:#fbe9e9;border:1px solid #e6bcbc"}),"Blocked"),h("span",{},h("b",{style:"background:#e2cd96"}),"Selected"),h("span",{},h("b",{style:"background:#2f6a46;border-radius:50%;width:8px;height:8px"}),"Has a booking"))));
+var reason=h("input",{type:"text",maxlength:120,placeholder:"Reason (optional)"}),er=h("div",{class:"err"}),cnt=dSel.length?(Math.round((Date.parse(hi)-Date.parse(lo))/864e5)+1):0;
+function act(block){return async function(){er.textContent="";if(!dSel.length){er.textContent="Tap a day first. Tap a second day to select a range.";return}
+try{await call("/rest/v1/rpc/set_blocked",{method:"POST",body:{p_from:lo,p_to:hi,p_blocked:block,p_reason:block?(reason.value.trim()||null):null}});toast(block?"Blocked "+cnt+" day"+(cnt>1?"s":""):"Opened "+cnt+" day"+(cnt>1?"s":""));dSel=[];loadDays(box)}catch(e){er.textContent=e.message}}}
+box.appendChild(h("div",{class:"card"},h("p",{class:"meta",text:dSel.length?"Selected: "+lo+(hi!==lo?" → "+hi:"")+" ("+cnt+" day"+(cnt>1?"s":"")+")":"Tap a day, or tap two days to pick a range."}),
+h("label",{class:"f"},"Reason",reason),er,h("div",{class:"acts"},h("button",{class:"btn danger",onclick:act(true)},"Block these days"),h("button",{class:"btn",onclick:act(false)},"Open these days"),dSel.length?h("button",{class:"btn ghost",onclick:function(){dSel=[];drawDays(box)}},"Clear"):null)))}
+
+render();
+</script>
+</body>
+</html>

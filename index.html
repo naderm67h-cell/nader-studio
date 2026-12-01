@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nader Studio | Luxury Wedding &amp; Engagement Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&amp;family=Inter:wght@300;400&amp;family=Playfair+Display:ital,wght@1,400&amp;family=Cairo:wght@300;400;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f9f6f0;--sand:#efe7dc;--ink:#26211d;--mute:#6d645c;--gold:#b8995e;--gg:linear-gradient(135deg,#e2cd96,#c2a46a);--dark:#272220;color-scheme:light;
+--serif:Fraunces,Georgia,"Times New Roman",serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;--it:"Playfair Display",Georgia,serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font:300 1.05rem/1.8 var(--sans)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0}
+.lab{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.btn{display:inline-block;background:var(--gg);color:var(--ink);padding:17px 36px;border:1px solid transparent;border-radius:99px;font:400 .85rem var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn.ol{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.55);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.logo{display:flex;align-items:center;gap:14px;font:400 1.5rem var(--serif);letter-spacing:.02em}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#fafafa;display:flex;align-items:center;justify-content:center;transition:opacity .9s,visibility .9s;overflow:hidden}
+#intro.off{opacity:0;visibility:hidden}
+#intro h2{font:400 clamp(1.7rem,7vw,3.2rem) var(--serif);letter-spacing:.08em;text-transform:uppercase;position:relative;text-align:center}
+.pt{position:absolute;border-radius:50%;background:radial-gradient(#e8cf6e 0 20%,rgba(255,244,190,.9) 40%,rgba(255,255,255,0) 72%);animation:fl 9s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-28px);opacity:.45}}
+/* hero */
+.hero{position:relative;min-height:100vh;color:#fff;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(160deg,#9aa68c,#d9b9a2 55%,#efe1cf)}
+.hero i{position:absolute;border-radius:50%;filter:blur(28px)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(25,17,12,.18),rgba(25,17,12,.6));z-index:1}
+.hero .wrap{position:relative;z-index:2;width:100%;flex:1;display:flex;flex-direction:column}
+.hero .logo{padding-top:26px}
+.hc{margin:auto 0 12vh}
+.est{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;opacity:.9;margin:0 0 16px}
+.hero h1{font-size:clamp(3.8rem,16vw,9rem);font-weight:300;text-transform:uppercase;line-height:.98}
+.hero .t1{font-size:1.3rem;margin:26px 0 0}
+.hero .t2{font:italic 400 1.35rem var(--it);color:#ecd9a6;margin:0 0 32px}
+.cta{display:flex;flex-direction:column;gap:14px;max-width:360px}
+.cta .btn{text-align:center}
+.sc{position:absolute;right:20px;bottom:36px;writing-mode:vertical-rl;font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;z-index:2;display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.sc::after{content:"";width:1px;height:56px;background:#fff}
+/* about */
+.about{background:var(--sand);position:relative;overflow:hidden;padding:96px 0}
+.about i{position:absolute;border-radius:50%;background:radial-gradient(rgba(255,246,205,.95),rgba(255,246,205,0) 70%)}
+.about .wrap{position:relative;display:grid;gap:44px;align-items:center}
+@media(min-width:820px){.about .wrap{grid-template-columns:1.1fr .9fr;gap:64px}}
+.about h2{font-size:clamp(2.6rem,8vw,4.4rem);margin-bottom:24px}
+.about h2 em{font:italic 400 1.1em var(--it);color:var(--gold)}
+.about p{color:var(--mute);margin:0 0 20px;max-width:46ch}
+.por{aspect-ratio:1/1.02;border-radius:30px;background:linear-gradient(150deg,#b99b84,#e9dccb);border:2px solid #fff;box-shadow:0 24px 50px rgba(80,60,30,.22);display:flex;align-items:flex-end;padding:18px;color:#fff;font-size:.85rem}
+/* portfolio */
+.port{padding:96px 0}
+.port h2,.vid h2,.av h2,.ct h2{font-size:clamp(2.4rem,7vw,3.8rem);margin-bottom:44px}
+.cards{display:grid;gap:22px}
+@media(min-width:820px){.cards{grid-template-columns:1fr 1fr}}
+.card{position:relative;aspect-ratio:4/5;border-radius:30px;overflow:hidden;border:0;padding:0;cursor:pointer;text-align:left;display:block;width:100%;color:#fff}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(20,12,8,.7))}
+.card div{position:absolute;left:30px;bottom:28px;z-index:1}
+.card .lab{color:#e3cd98;margin:0 0 4px;font-size:.74rem}
+.card h3{font-size:1.9rem}
+.note{color:var(--mute);font-size:.85rem;margin-top:22px}
+/* videos */
+.vid{background:var(--dark);color:#f6f0e6;padding:96px 0}
+.vid .note{color:#a69c90}
+.vc{position:relative;aspect-ratio:4/5;border-radius:30px;overflow:hidden;margin-bottom:22px;display:flex;align-items:flex-end;padding:30px;gap:16px;justify-content:space-between}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,6,4,.75))}
+.vc>*{position:relative;z-index:1}
+.vc .lab{color:#e3cd98;letter-spacing:.18em;font-size:.72rem;margin-bottom:6px}
+.vc h3{font-size:2rem}
+.vc p{margin:6px 0 0;color:#e9e0d2}
+.play{flex:0 0 76px;height:76px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);color:#fff;font-size:1.2rem;cursor:pointer}
+@media(min-width:820px){.vg{display:block;max-width:520px}.vc{margin:0}}
+/* availability */
+.av{padding:96px 0;background:linear-gradient(var(--ivory),var(--sand))}
+.big{font:300 clamp(3.4rem,12vw,6rem) var(--serif);line-height:1}
+.big small{display:block;font:300 1.05rem var(--sans);color:var(--mute);margin-top:6px}
+.box{background:#fbf8f3;border:1px solid #fff;border-radius:30px;box-shadow:0 24px 50px rgba(120,95,55,.16);padding:26px}
+.avg{display:grid;gap:34px;margin-top:34px}
+@media(min-width:820px){.avg{grid-template-columns:1.1fr .9fr}}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mh b{font:400 1.5rem var(--serif)}
+.mh button{width:42px;height:42px;border-radius:50%;border:1px solid #e5dccd;background:#fff;color:var(--ink);font-size:1.1rem;cursor:pointer}
+.mh button:disabled{opacity:.3;cursor:default}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.g .w{font-size:.75rem;color:var(--mute)}
+.d{aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.d:hover:not(:disabled){background:var(--sand)}
+.d:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.d.sel{background:var(--gg)}
+.chips{display:flex;flex-direction:column;gap:10px;margin:8px 0 22px}
+.chips input{position:absolute;opacity:0}
+.chips span{display:flex;justify-content:space-between;padding:14px 20px;border:1px solid #e5dccd;border-radius:99px;background:#fff;cursor:pointer}
+.chips input:checked+span{background:var(--gg);border-color:transparent}
+.chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.pick{font:400 1.35rem var(--serif);margin:0 0 6px}
+/* contact */
+.ct{padding:96px 0 48px;text-align:center;background:linear-gradient(var(--sand),#e8dcc9)}
+.ct .box{background:#f9f5ee;padding:44px 22px}
+.ct h3{font-size:clamp(1.7rem,5vw,2.4rem);margin-bottom:14px}
+.ct .box p{color:var(--mute);max-width:42ch;margin:0 auto 34px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:560px;margin:0 auto}
+.tile{background:#fff;border:1px solid #eadfcf;border-radius:30px;padding:30px 10px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase}
+.tile svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+footer{padding:26px 0;text-align:center;font-size:.85rem;color:var(--mute);background:#e8dcc9}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(16,11,8,.92);display:none;align-items:center;justify-content:center;z-index:90;padding:0;color:#fff}
+#lb.on{display:flex}
+#lb{overflow:hidden}#lb::before{content:"";position:absolute;inset:-40px;background:var(--bgimg,#2a2420);filter:blur(30px) brightness(.9)}
+#lbi{position:relative;width:100vw;height:100vh;height:100dvh;border-radius:0;display:flex;align-items:flex-end;padding:22px;font:400 1.5rem var(--serif)}
+#lb button{position:absolute;z-index:2;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;padding:10px 18px;font:inherit;cursor:pointer}
+#lbx{top:calc(env(safe-area-inset-top,0px) + 14px);right:14px}#lbp{left:10px;top:50%}#lbn{right:10px;top:50%}
+@media(prefers-reduced-motion:reduce){.pt{animation:none}}
+
+.d.bk{text-decoration:line-through;opacity:.5}
+body.ed [data-e]{outline:1px dashed rgba(184,153,94,.95);outline-offset:3px;cursor:text}
+body.ed{padding-bottom:90px}
+.eui{font-family:var(--sans)}
+.fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:70;background:#1c1815;color:#fff;border:0;border-radius:99px;padding:14px 22px;font:400 .95rem var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#1c1815;display:none;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar button{flex:1;border:1px solid #5a5148;background:transparent;color:#fff;border-radius:99px;padding:12px 8px;font:400 .9rem var(--sans);cursor:pointer}
+.bar button.go{background:var(--gg);color:#26211d;border-color:transparent;font-weight:400;flex:1.6}
+.sh{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:95;display:flex;align-items:flex-end}
+.pn{background:#fbf8f3;width:100%;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+.pn h3{margin-bottom:16px;font-size:1.5rem}
+.fl{display:block;font-size:.85rem;margin:0 0 14px;color:#6d645c}
+.fl input{display:block;width:100%;padding:11px 12px;border:1px solid #e5dccd;border-radius:10px;font:inherit;margin-top:4px;background:#fff;color:#26211d}
+.sm{border:1px solid #cdbf9f;background:#fff;color:#26211d;border-radius:99px;padding:8px 16px;font:400 .85rem var(--sans);cursor:pointer;margin:6px 8px 6px 0}
+.th{width:90px;height:90px;border-radius:12px;margin:6px 0;background:#e5dccd}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.th2{aspect-ratio:1;border-radius:12px;position:relative}
+.x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+.tst{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;max-width:90vw;text-align:center;background:#1c1815;color:#fff;padding:10px 18px;border-radius:20px;z-index:99;font-size:.9rem;display:none}
+.fab.pv{bottom:calc(env(safe-area-inset-bottom,0px) + 74px);background:#fff;color:#26211d;border:1px solid #cdbf9f}
+.tot{display:flex;justify-content:space-between;align-items:center;margin:18px 0 0;padding:18px 24px;border-radius:24px;background:var(--gg);font:400 1.25rem var(--serif)}.tot b{font:500 1.7rem var(--serif)}
+.tabs{display:flex;gap:10px;margin:0 0 14px}.tabb{flex:1;padding:14px 8px;border-radius:99px;border:1px solid #e5dccd;background:#fff;color:var(--ink);font:400 .8rem var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}.tabb.on{background:var(--gg);border-color:transparent}
+.notes{background:#e8dcc9;padding:0 0 56px}.nbox{background:#f9f5ee;border:1px solid #cdbf9f;border-radius:28px;padding:30px 28px;max-width:640px;margin:0 auto}.nbox h3{font-size:1.7rem;margin-bottom:12px}.nbox ul{margin:0;padding-left:20px;color:var(--mute)}.nbox li{margin:6px 0}
+.lang{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:60;background:rgba(255,255,255,.92);color:#26211d;border:1px solid #cdbf9f;border-radius:99px;padding:8px 16px;font:400 .85rem var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
+html[dir=rtl] .lang{right:auto;left:16px}
+html[dir=rtl]{--serif:Cairo,Tahoma,serif;--sans:Cairo,Tahoma,sans-serif;--it:Cairo,Tahoma,sans-serif}
+html[dir=rtl] *{letter-spacing:0!important;text-transform:none!important}
+html[dir=rtl] .about h2 em{font-style:normal}
+html[dir=rtl] .card div{left:auto;right:30px;text-align:right}
+html[dir=rtl] .nbox ul{padding-left:0;padding-right:20px}
+html[dir=rtl] .sc{right:auto;left:20px}
+#lb{direction:ltr}
+#avid{position:relative;margin:16px 0 0;border-radius:24px;overflow:hidden;background:#1c1815}
+#avv{display:block;width:100%;height:auto;max-height:75vh;object-fit:cover}
+.sound{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.1rem;cursor:pointer}
+html[dir=rtl] .sound{right:auto;left:12px}
+.pay{background:#e8dcc9;padding:0 0 28px}.pay .nbox p{color:var(--mute);margin:0 0 10px}
+.payrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #e1d6c3}.payrow b{font:500 1.15rem var(--serif)}.payrow span{color:var(--mute);word-break:break-all}
+.cpy.go{background:var(--gg);border-color:transparent;text-decoration:none;display:inline-block}
+.cpy{flex:0 0 auto;border:1px solid #cdbf9f;background:#fff;color:#26211d;border-radius:99px;padding:8px 18px;font:400 .85rem var(--sans);cursor:pointer}
+.cnotes{margin:16px 0 0}.cnotes label{display:block;font:400 1.05rem var(--serif);margin:0 0 8px}
+.cnotes textarea{display:block;width:100%;min-height:90px;padding:14px 16px;border:1px solid #e5dccd;border-radius:18px;background:#fff;color:var(--ink);font:300 1rem/1.6 var(--sans);resize:vertical}
+.steps{display:flex;gap:10px;list-style:none;padding:0;margin:0 0 22px;flex-wrap:wrap}.steps li{flex:1 1 150px;display:flex;align-items:center;gap:10px;background:#fbf8f3;border:1px solid #efe6d6;border-radius:99px;padding:10px 16px;font-size:.92rem}.steps b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--gg);display:flex;align-items:center;justify-content:center;font:500 .85rem var(--sans)}
+.sendbox{margin:22px 0 0;padding:22px;border-radius:26px;background:#fbf8f3;border:1px solid #fff;box-shadow:0 18px 40px rgba(120,95,55,.14);text-align:center}.sumtxt{margin:0 0 16px;font:400 1.05rem/1.6 var(--serif)}.sendbtn{display:block;width:100%;text-align:center;font-size:1rem}.igbtn{display:block;width:100%;margin-top:10px;background:none;border:1px solid #cdbf9f;border-radius:99px;padding:14px;color:var(--ink);font:400 .9rem var(--sans);cursor:pointer}.sendbox .note{margin:14px 0 0}
+.aform{margin:16px 0 0;padding:22px;border-radius:26px;background:#fbf8f3;border:1px solid #efe6d6}.ftitle{font-size:1.5rem;margin:0 0 14px}
+.frow{margin:0 0 14px}.frow label{display:block;font:400 .95rem var(--serif);margin:0 0 6px}
+.frow input,.frow select,.frow textarea{display:block;width:100%;padding:13px 14px;border:1px solid #e5dccd;border-radius:16px;background:#fff;color:var(--ink);font:300 1rem var(--sans)}
+.frow textarea{min-height:90px;resize:vertical;line-height:1.6}.frow .bad{border-color:#b24a4a;background:#fff6f6}
+.fpk{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#f4ecdd}.flab{display:block;font:400 .95rem var(--serif);margin:0 0 6px}.fpl{font-size:.95rem;line-height:1.6}.fpt{margin-top:4px}
+.frem{margin:-6px 0 14px;color:var(--mute);font-size:.95rem}
+.ferr{color:#a33a3a;margin:0 0 12px;font-size:.95rem;line-height:1.6}.ferr:empty{display:none}
+.trn{margin:10px 4px 0;color:var(--mute);font-size:.92rem;line-height:1.6}.trn:empty{display:none}
+.prow{display:flex;gap:8px}.prow input{flex:1;min-width:0;text-transform:uppercase}.prow .cpy{padding:0 22px;background:var(--gg);border-color:transparent}
+.pmsg{margin:8px 2px 0;font-size:.92rem;line-height:1.6}.pmsg.ok{color:#2f6a46}.pmsg.err{color:#a33a3a}.pmsg:empty{display:none}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.ahd{font:400 1.1rem var(--serif);margin:14px 0 8px}.chips.row{flex-direction:row;flex-wrap:wrap;margin:0 0 6px}.chips.row span{padding:10px 16px;gap:8px}
+.vc .evb{position:absolute;top:14px;right:14px;z-index:5}
+</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style>
+<style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<div id="intro" role="presentation" class=""><h2>Nader Studio&nbsp;</h2></div>
+
+<header class="hero" data-o="">
+<i style="width:300px;height:300px;left:-60px;top:140px;background:rgba(246,196,170,.7)" data-o="width:300px;height:300px;left:-60px;top:140px;background:rgba(246,196,170,.7)"></i>
+<i style="width:260px;height:260px;right:-40px;top:60px;background:rgba(150,180,120,.6)" data-o="width:260px;height:260px;right:-40px;top:60px;background:rgba(150,180,120,.6)"></i>
+<i style="width:220px;height:220px;right:15%;top:48%;background:rgba(255,235,200,.55)" data-o="width:220px;height:220px;right:15%;top:48%;background:rgba(255,235,200,.55)"></i>
+<div class="wrap">
+<div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><circle cx="17" cy="17" r="16"></circle><path d="M17 4c1 8 4 11 13 13-9 2-12 5-13 13-1-8-4-11-13-13 9-2 12-5 13-13z"></path></svg><span>Nader Studio&nbsp;</span></div>
+<div class="hc">
+<p class="est">Est. 2016 · Cinematic wedding storytelling</p>
+<h1>Nader<br>STUDIO</h1>
+<p class="t1">Luxury wedding &amp; engagement photographer.</p>
+<p class="t2">Capturing stories you’ll relive forever.</p>
+<div class="cta"><a class="btn" href="#portfolio">Explore my work</a><a class="btn ol" href="#booking">Book your story</a></div>
+</div>
+</div>
+<a class="sc" href="#about">Scroll</a>
+</header>
+
+<section class="about" id="about">
+<i style="width:260px;height:260px;right:-60px;top:20px"></i><i style="width:200px;height:200px;left:30%;bottom:10px"></i>
+<div class="wrap">
+<div>
+<h2>Hello, I’m <em>Nader</em>.</h2>
+<p>I’ve spent the last decade learning that a wedding lasts one day, but the way people feel when they look back at it should last a lifetime.</p>
+<p>My work isn’t about posed perfection. It’s about the trembling hands before the vows, the laughter that breaks through nerves, the quiet glance across a crowded room.</p>
+<p>Every frame I deliver is built to feel exactly like the moment it happened: honest, cinematic, and yours forever.</p>
+<a class="btn" href="#booking" style="margin-top:12px">Start your story</a>
+</div>
+<div class="por" id="por" data-o=""></div>
+</div>
+</section>
+
+<section class="port" id="portfolio"><div class="wrap">
+<p class="lab">My portfolio</p>
+<h2>A gallery of unrepeatable moments.</h2>
+<div class="cards" id="cards"></div>
+<p class="note">Tap a category to open its photos.</p>
+</div></section>
+
+
+<section class="av" id="booking"><div class="wrap">
+<p class="lab">Availability</p>
+<h2>Find your date.</h2>
+<ol class="steps"><li><b>1</b>Choose a day</li><li><b>2</b>Pick your package</li><li><b>3</b>Send your request</li></ol>
+<div class="big" id="cnt">0<small id="cl"></small></div>
+<div class="avg">
+<div class="box">
+<div class="mh"><button type="button" id="pv" aria-label="Previous month">‹</button><b id="mt">January 2027</b><button type="button" id="nx" aria-label="Next month">›</button></div>
+<div class="g" id="grid"></div>
+<p class="note" style="margin-bottom:0">Crossed-out days are already booked.</p>
+</div>
+<div>
+<p class="pick" id="pk">Choose a day</p>
+<p class="note" style="margin:0 0 20px" id="pk2">Then pick a package and send it on WhatsApp below.</p>
+<div class="tabs" id="tabs"><button class="tabb on" type="button">Wedding</button><button class="tabb" type="button">Engagement</button></div>
+<div class="chips" id="chips"></div>
+<div id="addw"><p class="pick" style="font-size:1.15rem;margin:6px 0 10px">Add-ons</p><div class="chips" id="adds"></div><div id="avid" style="display:none"><video id="avv" muted="" loop="" playsinline="" preload="metadata"></video><button type="button" id="avs" class="sound" aria-label="Sound on or off">🔇</button></div></div>
+<div class="tot"><span>Total</span><b id="totv">EGP 5,000</b></div>
+<p class="trn" id="dsc"></p>
+<p class="trn" id="trn"></p>
+<div class="aform" id="aform"><h3 class="ftitle">Booking details</h3>
+<p class="ferr" id="ferr" role="alert"></p>
+<div class="frow"><label for="fg">Groom’s name</label><input id="fg" type="text" autocomplete="off"></div>
+<div class="frow"><label for="fb">Bride’s name</label><input id="fb" type="text" autocomplete="off"></div>
+<div class="frow"><label for="fp">Phone number</label><input id="fp" type="tel" inputmode="tel" autocomplete="tel"></div>
+<div class="frow"><label for="fgov">Governorate</label><select id="fgov"></select></div>
+<div class="frow"><label for="floc">Venue</label><input id="floc" type="text" autocomplete="off"></div>
+<div class="fpk"><span class="flab" id="fpkl">Your package</span><div id="fpkv"></div></div>
+<div class="frow" id="promo" style="display:none"><label for="fpr">Promo code</label><div class="prow"><input id="fpr" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="fpa" class="cpy">Apply</button></div><p class="pmsg" id="pmsg"></p></div>
+<input id="hp" class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="frow"><label for="fdep">Deposit you will pay (EGP)</label><input id="fdep" type="text" inputmode="numeric" autocomplete="off"></div>
+<p class="frem" id="frem"></p>
+<div class="frow"><label for="cn" id="cnl">Notes (optional)</label><textarea id="cn" rows="3" placeholder="Anything we should know? Add your notes or requests here."></textarea></div></div>
+<div class="sendbox" id="sendbox"><p class="sumtxt" id="sum">Pick a day and a package, then send your request.</p><a class="btn sendbtn" id="wa2" href="#" target="_blank" rel="noopener">Send my request on WhatsApp</a><button type="button" class="igbtn" id="ig2">Or send it on Instagram</button><p class="note" id="sendhint">WhatsApp opens with your request already written. Just tap Send. On Instagram it is copied for you, so paste it in the chat.</p></div>
+
+</div>
+</div>
+</div></section>
+
+<section class="ct" id="contact"><div class="wrap">
+<p class="lab">Booking</p>
+<h2>Let’s create something unforgettable.</h2>
+<div class="box">
+<h3>Ready to tell your story?</h3>
+<p>Reach out whichever way feels most like you. Every message gets a personal reply within 24 hours.</p>
+<div class="tiles">
+<a class="tile" id="wa" href="https://wa.me/+201211516810?text=Hi%2C%20I%E2%80%99d%20like%20to%20book%20a%20session.%0AShoot%20type%3A%20Engagement%0APackage%3A%20Mini%20day%20package%20(4%20hours%20%2B%20party)%20(4%2C000%20EGP)%0AAdd-ons%3A%20Videography%20(promo%20video)%20-%20Session%20(3%2C000EGP)%0ATotal%3A%20EGP%207%2C000%0ADate%3A%20Not%20chosen%20yet" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"></path><path d="M9 8.5c0 3 3 6 6 6l1-1.5-2-1-1 .7c-1-.4-1.8-1.200-2.200-2.200l.7-1-1-2z"></path></svg><span>WhatsApp</span></a>
+<a class="tile" id="ig" href="https://ig.me/m/mohamednader_photography" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.500" cy="6.500" r=".6"></circle></svg><span>Instagram</span></a>
+<a class="tile" id="ph" href="tel:01211516810" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg><span>Phone</span><small id="phn" style="display: block; letter-spacing: 0.04em; text-transform: none; font-size: 0.85rem; color: rgb(109, 100, 92);">01211516810</small></a>
+</div>
+<p class="note" id="cnote" style="margin:22px auto 0;max-width:46ch">Your selected package, add-ons, total and date are included in your message. On Instagram they are copied for you, so just paste them in the chat.</p>
+</div>
+</div></section>
+<section class="pay" id="pay" style="display:none"><div class="wrap"><div class="nbox"><h3>Deposit</h3><p>Secure your date with a deposit through:</p><div id="payl"></div></div></div></section>
+<section class="notes"><div class="wrap"><div class="nbox"><h3>Notes</h3><ul><li>The deposit is non-refundable.</li><li>Delivery within 25-30 days.</li><li>Extra 1 hour = 1k.</li><li>Extra photographer = 1,500 L.E</li><li>Receiving the promo after 45 days.</li></ul></div></div></section>
+<footer>Nader Studio · © 2026 All rights reserved</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" class=""><button id="lbx" type="button">Close ✕</button><button id="lbp" type="button" aria-label="Previous">‹</button><div id="lbi"></div><button id="lbn" type="button" aria-label="Next">›</button></div>
+<script src="config.js"></script>
+<script type="application/json" id="site">{
+ "whatsapp": "+201211516810",
+ "instagram": "https://www.instagram.com/mohamednader_photography?knvt=MTBudTFoMTI4czZtaw%3D%3D&utm_source=qr",
+ "phone": "01211516810",
+ "heroImage": "photos/hero.jpg",
+ "portrait": "photos/portrait.jpg",
+ "categories": [
+  {
+   "tag": "Wedding",
+   "title": "Wedding Day",
+   "photos": [
+    "photos/1-wedding-01.jpg",
+    "photos/1-wedding-02.jpg",
+    "photos/1-wedding-03.jpg",
+    "photos/1-wedding-04.jpg",
+    "photos/1-wedding-05.jpg",
+    "photos/1-wedding-06.jpg",
+    "photos/1-wedding-07.jpg",
+    "photos/1-wedding-08.jpg",
+    "photos/1-wedding-09.jpg",
+    "photos/1-wedding-10.jpg",
+    "photos/1-wedding-11.jpg"
+   ],
+   "ta": "فرح",
+   "a": "يوم الفرح"
+  },
+  {
+   "tag": "Katp ktaap",
+   "title": "Katp ktaap session ",
+   "photos": [
+    "photos/2-katp-ktaap-01.jpg",
+    "photos/2-katp-ktaap-02.jpg",
+    "photos/2-katp-ktaap-03.jpg",
+    "photos/2-katp-ktaap-04.jpg",
+    "photos/2-katp-ktaap-05.jpg",
+    "photos/2-katp-ktaap-06.jpg",
+    "photos/2-katp-ktaap-07.jpg",
+    "photos/2-katp-ktaap-08.jpg",
+    "photos/2-katp-ktaap-09.jpg"
+   ],
+   "ta": "كتب كتاب",
+   "a": "جلسة كتب الكتاب"
+  },
+  {
+   "tag": "Engagement ",
+   "title": "Engagement Session",
+   "photos": [
+    "photos/3-engagement-01.jpg",
+    "photos/3-engagement-02.jpg",
+    "photos/3-engagement-03.jpg",
+    "photos/3-engagement-04.jpg",
+    "photos/3-engagement-05.jpg",
+    "photos/3-engagement-06.jpg",
+    "photos/3-engagement-07.jpg",
+    "photos/3-engagement-08.jpg",
+    "photos/3-engagement-09.jpg",
+    "photos/3-engagement-10.jpg",
+    "photos/3-engagement-11.jpg",
+    "photos/3-engagement-12.jpg",
+    "photos/3-engagement-13.jpg"
+   ],
+   "ta": "خطوبة",
+   "a": "جلسة خطوبة"
+  },
+  {
+   "tag": "Events",
+   "title": "Celebrations",
+   "photos": [
+    "photos/4-events-01.jpg",
+    "photos/4-events-02.jpg",
+    "photos/4-events-03.jpg",
+    "photos/4-events-04.jpg",
+    "photos/4-events-05.jpg",
+    "photos/4-events-06.jpg",
+    "photos/4-events-07.jpg",
+    "photos/4-events-08.jpg"
+   ],
+   "ta": "مناسبات",
+   "a": "احتفالات"
+  }
+ ],
+ "videos": [
+  {
+   "link": "",
+   "poster": ""
+  }
+ ],
+ "booked": [
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-05",
+  "2026-12-11",
+  "2026-12-18",
+  "2026-12-24",
+  "2026-11-30",
+  "2026-12-08",
+  "2026-12-01",
+  "2026-12-09",
+  "2026-12-30"
+ ],
+ "addons": [
+  {
+   "n": "Videography (promo video)",
+   "p": "",
+   "opts": [
+    {
+     "n": "Session",
+     "p": "3,000EGP",
+     "a": "سيشن"
+    },
+    {
+     "n": "Half Day",
+     "p": "4,000 EGP",
+     "a": "نص يوم"
+    },
+    {
+     "n": "Full Day",
+     "p": "5,000EGP",
+     "a": "يوم كامل"
+    }
+   ],
+   "a": "تصوير فيديو (برومو فيديو)"
+  },
+  {
+   "n": "Media coverage ( reels & stories)",
+   "p": "",
+   "opts": [
+    {
+     "n": "Session",
+     "p": "1,000 EGP",
+     "a": "سيشن"
+    },
+    {
+     "n": "Half Day",
+     "p": "2,000 EGP",
+     "a": "نص يوم"
+    },
+    {
+     "n": "Full Day",
+     "p": "3,000 EGP ",
+     "a": "يوم كامل"
+    }
+   ],
+   "a": "تغطية ميديا( ريلز و استورز)"
+  }
+ ],
+ "pkgs": {
+  "Wedding": [
+   {
+    "n": "session (2hours+family photos )",
+    "p": "EGP 4,000",
+    "a": "سيشن  ( ساعتين + صور عائلية )"
+   },
+   {
+    "n": "Mini day package(4hours+party)",
+    "p": "EGP 5,000",
+    "a": "باكدج ميني داي ( 4 ساعات + حفلة )"
+   },
+   {
+    "n": "Half day package ( 6 hours)",
+    "p": "EGP 6,000",
+    "a": "باكدج نص يوم ( 6 ساعات )"
+   },
+   {
+    "n": "Full day package (10 hours)",
+    "p": " EGP 8,000",
+    "a": "باكدج يوم كامل ( 10 ساعات )"
+   },
+   {
+    "n": "",
+    "p": ""
+   }
+  ],
+  "Engagement": [
+   {
+    "n": " session (2hours+family photos )",
+    "p": "3,000 EGP",
+    "a": "سيشن ( ساعتين + صور عائلية )"
+   },
+   {
+    "n": "Mini day package(4hours+party)",
+    "p": "4,000 EGP",
+    "a": "باكدج ميني داي ( 4 ساعات + حفلة )"
+   },
+   {
+    "n": "Half day package ( 6 hours)",
+    "p": "5,000 EGP",
+    "a": "باكدج نص يوم ( 6 ساعات )"
+   },
+   {
+    "n": "Full day package (8 hours)",
+    "p": "6,000 EGP",
+    "a": "باكدج يوم كامل ( 8 ساعات )"
+   },
+   {
+    "n": "",
+    "p": ""
+   }
+  ]
+ },
+ "addonVideo": {
+  "src": "videos/promo.mp4",
+  "poster": ""
+ },
+ "pay": [
+  {
+   "n": "InstaPay",
+   "v": "https://ipn.eg/S/naderm67h/instapay/3Lifko",
+   "a": "إنستاباي"
+  },
+  {
+   "n": "Cash",
+   "v": "01556229692",
+   "a": "كاش"
+  }
+ ],
+ "sheetUrl": "",
+ "deposit": "",
+ "transport": 1500,
+ "freeGov": [
+  "Ismailia",
+  "Port Said",
+  "Cairo",
+  "Giza"
+ ],
+ "supabase": {
+  "url": "",
+  "key": ""
+ }
+}</script>
+<script id="app">
+var SITE=JSON.parse(document.getElementById("site").textContent),ed=false,owner=false,pk=1;function dopt(){return [{n:"Session",p:""},{n:"Full Day",p:""},{n:"Half Day",p:""}]}if(!SITE.addons)SITE.addons=[{n:"Videography"},{n:"Media coverage"}];SITE.addons.forEach(function(a){if(!a.opts)a.opts=dopt()});if(!SITE.pkgs)SITE.pkgs={Wedding:SITE.packages||[],Engagement:[]};["Wedding","Engagement"].forEach(function(k){var L=SITE.pkgs[k]=SITE.pkgs[k]||[];while(L.length<5)L.push({n:"",p:""})});delete SITE.packages;var tab="Wedding";if(!SITE.videos[0])SITE.videos[0]={link:"",poster:""};
+var lang="en",langApplied="en",AR_MAP={"Session":"سيشن","Full Day":"يوم كامل","Half Day":"نص يوم","Videography":"تصوير فيديو","Media coverage":"تغطية ميديا","Wedding":"فرح","Engagement":"خطوبة"};
+var moA=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],wdA=["ح","ن","ث","ر","خ","ج","س"];
+function tr(e,a){return lang==="ar"?a:e}
+function nmA(en,a){return lang==="ar"?(a||AR_MAP[String(en||"").trim()]||en):en}
+var avL=false;
+function addonVideo(){var cfg=SITE.addonVideo||(SITE.addonVideo={src:"videos/promo.mp4",poster:""}),box=document.getElementById("avid"),v=document.getElementById("avv"),sb=document.getElementById("avs");
+if(!box||!v)return;
+if(!avL){avL=true;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
+v.addEventListener("loadedmetadata",function(){box.style.display=""});v.addEventListener("error",function(){box.style.display="none"});
+sb.onclick=function(){v.muted=!v.muted;sb.textContent=v.muted?"\uD83D\uDD07":"\uD83D\uDD0A"};
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause()})},{threshold:.4}).observe(box)}}
+if(!cfg.src){box.style.display="none";v.removeAttribute("src");v.removeAttribute("data-s");return}
+if(cfg.poster)v.poster=cfg.poster;else v.removeAttribute("poster");
+if(v.getAttribute("data-s")!==cfg.src){v.setAttribute("data-s",cfg.src);v.src=cfg.src;v.load()}}
+if(SITE.transport===undefined||SITE.transport==="")SITE.transport=1500;if(!SITE.freeGov)SITE.freeGov=["Ismailia","Port Said","Cairo","Giza"];
+if(!SITE.pay)SITE.pay=[{n:"InstaPay",v:"",a:"إنستاباي"},{n:"WE Pay",v:"",a:"وي باي"}];SITE.sheetUrl=SITE.sheetUrl||"";
+var sheetBooked=[];
+function say(m){var t=document.querySelector(".tst")||document.body.appendChild(el("div","eui tst"));t.textContent=m;t.style.display="block";clearTimeout(say.h);say.h=setTimeout(function(){t.style.display="none"},4200)}
+function copyTxt(x){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x);return}}catch(e){}var a=document.createElement("textarea");a.value=x;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+function renderPay(){var sec=document.getElementById("pay"),l=document.getElementById("payl");if(!sec||!l)return;l.textContent="";var any=false;
+SITE.pay.forEach(function(q){var v=(q.v||"").trim();if(!v)return;any=true;var row=el("div","payrow"),L=el("div"),isL=/^https:\/\//i.test(v),c;
+L.appendChild(el("b",0,nmA(q.n,q.a)));
+if(isL){c=el("a","cpy go",tr("Pay now","ادفع الآن"));c.href=v;c.target="_blank";c.rel="noopener"}
+else{L.appendChild(el("br"));L.appendChild(el("span",0,v));c=el("button","cpy",tr("Copy","نسخ"));c.type="button";c.onclick=function(){copyTxt(v);c.textContent=tr("Copied ✓","تم النسخ ✓");setTimeout(function(){c.textContent=tr("Copy","نسخ")},1800)}}
+row.appendChild(L);row.appendChild(c);l.appendChild(row)});
+sec.style.display=any?"":"none"}
+function loadSheet(){var u=SITE.sheetUrl;if(!u||!/^https:\/\//i.test(u))return;
+fetch(u+(u.indexOf("?")>-1?"&":"?")+"t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(tx){sheetBooked=tx.match(/\d{4}-\d{2}-\d{2}/g)||[];render()}).catch(function(){})}
+function latin(s){return String(s).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776})}
+var SB=(window.SUPABASE_CONFIG&&window.SUPABASE_CONFIG.url)?window.SUPABASE_CONFIG:(SITE.supabase||{}),sbOn=!!(SB.url&&SB.key),PROMO=null,DISC=0,REF="",lastSig="",unverified="",promoBusy=false,sending=false;
+var PM={invalid:["This code isn’t valid.","الكود ده مش صحيح."],inactive:["This code is currently stopped.","الكود ده موقوف حالياً."],expired:["This code has expired.","الكود ده انتهت صلاحيته."],not_started:["This code isn’t active yet.","الكود ده لسه ما بدأش."],exhausted:["This code has reached its usage limit.","الكود ده وصل للحد الأقصى من الاستخدام."]};
+var dbBooked=[];
+function loadBlocked(){if(!sbOn)return;sbRpc("get_blocked_dates",{}).then(function(r){dbBooked=Array.isArray(r)?r:[];if(sel&&dbBooked.indexOf(iso(sel))>-1){sel=null;updSum()}render()}).catch(function(){})}
+function sbRpc(fn,body){var h={"apikey":SB.key,"Content-Type":"application/json"};if(/^eyJ/.test(SB.key))h.Authorization="Bearer "+SB.key;
+return fetch(SB.url.replace(/\/+$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return null}).then(function(j){if(!r.ok){var e=new Error((j&&j.message)||("http_"+r.status));e.status=r.status;throw e}return j})})}
+function pkgPrice(){var r=document.querySelector("input[name=p]:checked");return r?num(r.getAttribute("data-p")):0}
+function addonsTotal(){var t=0;document.querySelectorAll("#adds input:checked").forEach(function(x){t+=num(x.getAttribute("data-p"))});return t}
+function pmsg(kind,txt){var e=document.getElementById("pmsg");if(!e)return;e.className="pmsg "+(kind||"");e.textContent=txt||""}
+function promoText(r,pp){PROMO={code:r.code,percent:r.percent,discount:r.discount,forPrice:pp};pmsg("ok",tr("Code applied: ","تم تطبيق الكود: ")+r.percent+"% "+tr("off","خصم")+" · "+tr("you save ","وفّرت ")+moneyD(r.discount))}
+function applyPromo(){var inp=document.getElementById("fpr"),code=inp.value.trim().toUpperCase();
+if(!code){pmsg("err",tr("Please enter a promo code.","اكتب كود الخصم."));return}
+if(promoBusy)return;promoBusy=true;var pp=pkgPrice();pmsg("",tr("Checking…","جاري التحقق…"));
+sbRpc("validate_promo",{p_code:code,p_package_price:pp}).then(function(r){
+if(r&&r.valid){promoText(r,pp)}else{PROMO=null;var m=PM[(r&&r.reason)||"invalid"]||PM.invalid;pmsg("err",tr(m[0],m[1]))}calc()})
+.catch(function(){PROMO=null;pmsg("err",tr("Couldn’t check the code right now. Please try again.","مقدرناش نتحقق من الكود دلوقتي. حاول تاني."));calc()})
+.then(function(){promoBusy=false})}
+function revalPromo(){clearTimeout(revalPromo.h);revalPromo.h=setTimeout(function(){if(!PROMO)return;var c=PROMO.code,pp=pkgPrice();
+sbRpc("validate_promo",{p_code:c,p_package_price:pp}).then(function(r){if(r&&r.valid){r.code=r.code||c;promoText(r,pp)}else{PROMO=null;var m=PM[(r&&r.reason)||"invalid"]||PM.invalid;pmsg("err",tr(m[0],m[1]))}calc()})
+.catch(function(){PROMO=null;pmsg("err",tr("Couldn’t re-check the code. Please apply it again.","مقدرناش نتحقق من الكود تاني. طبّقه مرة تانية."));calc()})},350)}
+function updDsc(){var e=document.getElementById("dsc");if(!e)return;e.textContent=(DISC>0&&PROMO)?tr("Promo code ","كود الخصم ")+PROMO.code+tr(" applied: −"," اتطبق: −")+moneyD(DISC):""}
+function bookingData(){var g=function(i){return document.getElementById(i).value.trim()},r=document.querySelector("input[name=p]:checked"),gv=document.getElementById("fgov");
+return {groom:g("fg"),bride:g("fb"),phone:latin(g("fp")),governorate:gv.value,venue:g("floc"),event_date:sel?iso(sel):null,shoot_type:tab,package_name:r?r.value:"",package_price:pkgPrice(),
+addons:[].map.call(document.querySelectorAll("#adds input:checked"),function(x){return x.value}).join(", "),addons_total:addonsTotal(),transport:TF,deposit:g("fdep")?parseFloat(latin(g("fdep"))):null,notes:g("cn"),lang:lang,promo_code:PROMO?PROMO.code:"",hp:g("hp")}}
+function goTo(u){location.href=u}
+function sbSend(kind,e){e.preventDefault();if(sending)return;sending=true;
+if(kind==="ig")copyTxt(bookMsg());
+var data=bookingData(),sig=JSON.stringify(data);
+var finish=function(){var u=kind==="wa"?"https://wa.me/"+SITE.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(bookMsg()):igLink(SITE.instagram);
+if(kind==="ig"){copyTxt(bookMsg());say(tr("Your booking details were copied. Paste them in the chat.","اتنسخت تفاصيل حجزك. الصقها في المحادثة."))}
+sending=false;goTo(u)};
+if(lastSig===sig&&REF){finish();return}
+say(tr("Saving your booking…","جاري تسجيل الحجز…"));
+sbRpc("create_booking",{p:data}).then(function(r){REF=(r&&r.id)?String(r.id).slice(0,8).toUpperCase():"";lastSig=sig;unverified="";
+if(r&&PROMO&&typeof r.discount==="number")PROMO.discount=r.discount;calc();finish()})
+.catch(function(err){var m=String(err&&err.message||""),why=(m.match(/promo:(\w+)/)||[])[1];
+if(why){PROMO=null;var x=PM[why]||PM.invalid;pmsg("err",tr(x[0],x[1]));calc();sending=false;say(tr("The promo code can’t be used. Your total was updated, please send again.","الكود مبقاش متاح، واتحدّث الإجمالي. ابعت الطلب تاني."));return}
+if(/date_blocked/.test(m)){sel=null;if(data.event_date)dbBooked.push(data.event_date);document.getElementById("pk").textContent=tr("Choose a day","اختار يوم");render();updSum();sending=false;say(tr("Sorry, that day is no longer available. Please pick another day.","للأسف اليوم ده مبقاش متاح. اختار يوم تاني."));return}
+if(PROMO){unverified=PROMO.code;PROMO=null;calc()}REF="";finish()})}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function img(u){return "center/cover no-repeat url('"+String(u).replace(/['"()\\]/g,"")+"')"}
+function safe(u){return /^https:\/\//i.test(u||"")?u:"#"}
+document.querySelectorAll(".hero,#por,.vc,.hero i").forEach(function(e){e.setAttribute("data-o",e.getAttribute("style")||"")});
+// intro
+var it=document.getElementById("intro"),rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(rm){it.className="off"}else{for(var i=0;i<26;i++){var p=document.createElement("span"),s=6+Math.random()*(i%5===0?60:16);p.className="pt";p.style.cssText="width:"+s+"px;height:"+s+"px;left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;animation-delay:-"+Math.random()*9+"s";it.appendChild(p)}
+setTimeout(function(){it.className="off"},2300);it.onclick=function(){it.className="off"}}
+// images
+function applyImages(){var h=document.querySelector(".hero");h.style.background=SITE.heroImage?img(SITE.heroImage):"";
+document.querySelectorAll(".hero i").forEach(function(e){e.style.display=SITE.heroImage?"none":""});
+var por=document.getElementById("por");por.style.background=SITE.portrait?img(SITE.portrait):"";por.textContent=SITE.portrait?"":"Your portrait goes here";
+document.querySelectorAll(".vc").forEach(function(v,i){var d=SITE.videos[i]||{};if(d.poster)v.style.background=img(d.poster);else v.setAttribute("style",v.getAttribute("data-o")||"")})}
+// portfolio
+var cols=[["#6b4a3a","#e6c9a8"],["#4f5f4a","#d4d3a8"],["#8a4a2e","#f0b27a"],["#4a4f66","#cbbfd4"]];
+var cur=0,k=0,cd=document.getElementById("cards"),lb=document.getElementById("lb"),lbi=document.getElementById("lbi");
+function renderCards(){cd.textContent="";SITE.categories.forEach(function(c,i){var b=el("button","card"),cl=cols[i%4],d=el("div");b.type="button";
+b.style.background=c.photos.length?img(c.photos[0]):"linear-gradient(155deg,"+cl[0]+","+cl[1]+")";
+d.appendChild(el("p","lab",nmA(c.tag,c.ta)));d.appendChild(el("h3",0,nmA(c.title,c.a)));b.appendChild(d);
+b.onclick=function(){if(ed){catSheet(i);return}cur=i;k=0;show()};cd.appendChild(b)})}
+function show(){var c=SITE.categories[cur],cl=cols[cur%4];
+if(c.photos.length){var u=c.photos[k].replace(/['"()\\]/g,"");lbi.style.background="center/contain no-repeat url('"+u+"')";lb.style.setProperty("--bgimg","center/cover url('"+u+"')");lbi.textContent=""}
+else{var gr="linear-gradient(155deg,"+cl[0]+","+cl[1]+")";lbi.style.background=gr;lb.style.setProperty("--bgimg",gr);lbi.textContent=c.title+" "+(k+1)+" / 3"}
+lb.classList.add("on")}
+function step(n){var l=SITE.categories[cur].photos.length||3;k=(k+n+l)%l;show()}
+document.getElementById("lbx").onclick=function(){lb.classList.remove("on")};
+document.getElementById("lbp").onclick=function(){step(-1)};document.getElementById("lbn").onclick=function(){step(1)};
+lb.onclick=function(e){if(e.target===lb)lb.classList.remove("on")};
+document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+var tx=0;lb.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1)},{passive:true});
+// videos
+document.querySelectorAll(".vc").forEach(function(v,i){v.querySelector(".play").onclick=function(){var d=SITE.videos[i]||{},u=safe(d.link);if(d.src){var x=document.querySelector(".vid-el");if(x){x.muted=!x.muted;this.textContent=x.muted?"\uD83D\uDD07":"\uD83D\uDD0A"}return}if(!ed&&u!=="#")window.open(u,"_blank","noopener")}});
+// packages
+function renderChips(){var c=document.getElementById("chips");c.textContent="";var L=(SITE.pkgs[tab]||[]).filter(function(p){return p.n&&p.n.trim()});if(pk>=L.length)pk=0;if(!L.length)c.appendChild(el("p","note",tr("Packages for this category are coming soon.","الباكجات دي هتتضاف قريب.")));L.forEach(function(p,i){var l=document.createElement("label"),r=document.createElement("input"),s=el("span",0,nmA(p.n,p.a)+" ");
+r.type="radio";r.name="p";r.value=p.n+" ("+p.p+")";r.checked=i===pk;r.setAttribute("data-p",p.p||"");r.onchange=function(){pk=i;calc()};s.appendChild(el("b",0,p.p));l.appendChild(r);l.appendChild(s);c.appendChild(l)})}
+// calendar
+var mo=["January","February","March","April","May","June","July","August","September","October","November","December"],wd=["Su","Mo","Tu","We","Th","Fr","Sa"];
+var today=new Date();today.setHours(0,0,0,0);
+var vw=new Date(today.getFullYear(),today.getMonth(),1),sel=null;
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function busy(d){var k=iso(d);return SITE.booked.indexOf(k)>-1||sheetBooked.indexOf(k)>-1||dbBooked.indexOf(k)>-1}
+function fmt(d){return d.toLocaleDateString(lang==="ar"?"ar-EG-u-nu-latn":"en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}
+function render(){
+var y=vw.getFullYear(),m=vw.getMonth(),gr=document.getElementById("grid"),n=new Date(y,m+1,0).getDate(),open=0;
+document.getElementById("mt").textContent=(lang==="ar"?moA:mo)[m]+" "+y;gr.innerHTML="";
+(lang==="ar"?wdA:wd).forEach(function(x){gr.appendChild(el("div","w",x))});
+for(var i=0;i<new Date(y,m,1).getDay();i++)gr.appendChild(document.createElement("div"));
+for(var d=1;d<=n;d++){var dt=new Date(y,m,d),b=el("button","d",d),bz=busy(dt);b.type="button";
+if(bz)b.classList.add("bk");
+if(dt<=today||(bz&&!ed&&!owner))b.disabled=true;else if(!bz)open++;
+if(!ed&&sel&&+sel===+dt)b.classList.add("sel");
+(function(dt){b.onclick=function(){if(ed||owner){var s=iso(dt),j=SITE.booked.indexOf(s);if(j>-1)SITE.booked.splice(j,1);else SITE.booked.push(s);render();if(!ed)later();return}
+sel=dt;render();document.getElementById("pk").textContent=fmt(dt);document.getElementById("pk2").textContent=tr("Great choice. Now pick a package, then send your request below.","اختيار تمام. دلوقتي اختار الباكج وبعدها ابعت طلبك تحت.");updSum()}})(dt);
+gr.appendChild(b)}
+document.getElementById("cnt").firstChild.nodeValue=open;
+document.getElementById("cl").textContent=tr("open days in "+mo[m],"يوم متاح في "+moA[m]);
+document.getElementById("pv").disabled=(y===today.getFullYear()&&m===today.getMonth());
+document.getElementById("nx").disabled=(new Date(y,m+1,1)>=new Date(today.getFullYear(),today.getMonth()+12,1));
+}
+document.getElementById("pv").onclick=function(){vw=new Date(vw.getFullYear(),vw.getMonth()-1,1);render()};
+document.getElementById("nx").onclick=function(){vw=new Date(vw.getFullYear(),vw.getMonth()+1,1);render()};
+// contact
+function igLink(u){u=String(u||"").trim();var m=u.match(/instagram\.com\/([^\/?#]+)/i)||u.match(/ig\.me\/m\/([^\/?#]+)/i)||u.match(/^@?([A-Za-z0-9._]+)$/);
+if(m&&!/^(p|reel|reels|stories|explore|tv)$/i.test(m[1]))return "https://ig.me/m/"+m[1];return safe(u)}
+function contacts(){document.getElementById("ig").href=igLink(SITE.instagram);var ph=document.getElementById("ph");ph.href="tel:"+SITE.phone.replace(/[^\d+]/g,"");ph.target="_blank";ph.rel="noopener";var n=document.getElementById("phn");if(n){n.textContent=SITE.phone;n.style.cssText="display:block;letter-spacing:.04em;text-transform:none;font-size:.85rem;color:#6d645c"}}
+function needDay(e){if(!sel&&!owner){e.preventDefault();document.getElementById("pk").textContent=tr("Please choose a day first","اختار يوم الأول");document.getElementById("pk2").textContent=tr("Tap an open day on the calendar, then send your request.","دوس على يوم متاح في التقويم وبعدين ابعت طلبك.");document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"center"});return true}return false}
+function bookMsg(){var g=function(i){return document.getElementById(i).value.trim()},r=document.querySelector("input[name=p]:checked"),p=r?r.value:"",ad=[].map.call(document.querySelectorAll("#adds input:checked"),function(x){return x.value}).join(", "),tot=calc(),dep=parseFloat(g("fdep"))||0,nt=g("cn"),gv=document.getElementById("fgov"),gt=gv.selectedIndex>0?gv.options[gv.selectedIndex].text:"",d0=sel?fmt(sel):tr("Not chosen yet","لسه محددتش"),L,m=function(n){return LC+" "+n.toLocaleString("en-US")},rem=Math.max(LT-dep,0);
+if(lang==="ar"){L=["أهلاً، عايز أحجز جلسة تصوير.","اسم العريس: "+g("fg"),"اسم العروسة: "+g("fb"),"رقم التليفون: "+g("fp"),"المحافظة: "+gt,"مكان التصوير: "+g("floc"),"التاريخ: "+d0,"نوع التصوير: "+nmA(tab),"الباكج: "+p];if(ad)L.push("الإضافات: "+ad);if(TF>0)L.push("المواصلات: "+m(TF));if(DISC>0&&PROMO)L.push("كود الخصم: "+PROMO.code+" (-"+m(DISC)+")");else if(unverified)L.push("كود خصم مكتوب (لم يتم التحقق منه): "+unverified);L.push("الإجمالي: "+tot);if(REF)L.push("المرجع: "+REF);if(dep>0){L.push("العربون: "+m(dep));L.push("المتبقي: "+m(rem))}if(nt)L.push("ملاحظات: "+nt)}
+else{L=["Hi, I’d like to book a session.","Groom: "+g("fg"),"Bride: "+g("fb"),"Phone: "+g("fp"),"Governorate: "+gt,"Venue: "+g("floc"),"Date: "+d0,"Shoot type: "+tab,"Package: "+p];if(ad)L.push("Add-ons: "+ad);if(TF>0)L.push("Transportation: "+m(TF));if(DISC>0&&PROMO)L.push("Promo code: "+PROMO.code+" (-"+m(DISC)+")");else if(unverified)L.push("Promo code entered (not verified): "+unverified);L.push("Total: "+tot);if(REF)L.push("Ref: "+REF);if(dep>0){L.push("Deposit: "+m(dep));L.push("Remaining: "+m(rem))}if(nt)L.push("Notes: "+nt)}
+return L.join("\n")}
+var sendWA=function(e){if(needDay(e)||needForm(e))return;if(sbOn){sbSend("wa",e);return}this.href="https://wa.me/"+SITE.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(bookMsg())};
+document.getElementById("wa").onclick=sendWA;document.getElementById("wa2").onclick=sendWA;
+document.getElementById("ig2").addEventListener("click",function(e){if(needDay(e)||needForm(e))return;if(sbOn){sbSend("ig",e);return}copyTxt(bookMsg());say(tr("Your request was copied. Paste it in the Instagram chat.","اتنسخ طلبك. الصقه في محادثة إنستجرام."));window.open(igLink(SITE.instagram),"_blank","noopener")});
+document.getElementById("ig").addEventListener("click",function(e){if(needDay(e)||needForm(e))return;if(sbOn){sbSend("ig",e);return}copyTxt(bookMsg());say(tr("Your booking details were copied. Paste them in the chat.","اتنسخت تفاصيل حجزك. الصقها في المحادثة."))});
+function renderAdds(){var c=document.getElementById("adds");c.textContent="";document.getElementById("addw").style.display=SITE.addons.length?"":"none";
+SITE.addons.forEach(function(a){var g=el("div","chips row");c.appendChild(el("p","ahd",nmA(a.n,a.a)));c.appendChild(g);
+(a.opts||[]).forEach(function(o){if(!o.n)return;var l=document.createElement("label"),r=document.createElement("input"),s=el("span",0,nmA(o.n,o.a)+" ");r.type="checkbox";r.value=a.n+" - "+o.n+(o.p?" ("+o.p+")":"");if(o.p)s.appendChild(el("b",0,o.p));
+r.onchange=function(){if(r.checked)g.querySelectorAll("input").forEach(function(x){if(x!==r)x.checked=false});calc()};r.setAttribute("data-p",o.p||"");l.appendChild(r);l.appendChild(s);g.appendChild(l)})})}
+function applyVideo(){var v=document.querySelector(".vc");if(!v)return;var d=SITE.videos[0]||{},o=v.querySelector(".vid-el"),pb=v.querySelector(".play");if(o)o.remove();
+if(!d.src){pb.textContent="\u25B6";return}
+var x=document.createElement("video");x.className="eui vid-el";x.src=d.src;if(d.poster)x.poster=d.poster;x.muted=true;x.defaultMuted=true;x.loop=true;x.playsInline=true;x.preload="metadata";x.setAttribute("muted","");x.setAttribute("playsinline","");
+x.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0";v.insertBefore(x,v.firstChild);pb.textContent="\uD83D\uDD07";pb.setAttribute("aria-label","Sound on or off");
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)x.play().catch(function(){});else x.pause()})},{threshold:.5}).observe(x)}else x.play().catch(function(){})}
+function num(s){var m=String(s||"").replace(/,/g,"").match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):0}
+function updSum(){var e=document.getElementById("sum");if(!e)return;
+if(!sel){e.textContent=tr("Pick a day and a package, then send your request.","اختار يوم وباكج، وبعدها ابعت طلبك.");return}
+var r=document.querySelector("input[name=p]:checked"),sp=r&&r.parentNode.querySelector("span"),ad=[].map.call(document.querySelectorAll("#adds input:checked"),function(x){return x.value}).join(", ");
+e.textContent=tr("Your request: ","طلبك: ")+[sp?sp.textContent.trim():"",ad,fmt(sel),tr("Total ","الإجمالي ")+calc0()].filter(Boolean).join(" · ")}
+var LT=0,LC="EGP",TF=0;
+function transFee(){var s=document.getElementById("fgov");if(!s||s.selectedIndex<1)return 0;if((SITE.freeGov||[]).indexOf(s.value)>-1)return 0;return parseFloat(SITE.transport)||0}
+function moneyD(n){return lang==="ar"&&LC==="EGP"?n.toLocaleString("en-US")+" ج.م":LC+" "+n.toLocaleString("en-US")}
+function updTrn(){var e=document.getElementById("trn");if(!e)return;e.textContent=TF>0?tr("Includes transportation: ","شامل مصاريف المواصلات: ")+moneyD(TF)+tr(" (for governorates other than Ismailia, Port Said, Cairo and Giza).","  (للمحافظات غير الإسماعيلية وبورسعيد والقاهرة والجيزة)."):""}
+var GOV=[["Cairo","القاهرة"],["Giza","الجيزة"],["Alexandria","الإسكندرية"],["Qalyubia","القليوبية"],["Port Said","بورسعيد"],["Suez","السويس"],["Dakahlia","الدقهلية"],["Sharqia","الشرقية"],["Gharbia","الغربية"],["Monufia","المنوفية"],["Beheira","البحيرة"],["Kafr El Sheikh","كفر الشيخ"],["Damietta","دمياط"],["Ismailia","الإسماعيلية"],["Fayoum","الفيوم"],["Beni Suef","بني سويف"],["Minya","المنيا"],["Asyut","أسيوط"],["Sohag","سوهاج"],["Qena","قنا"],["Luxor","الأقصر"],["Aswan","أسوان"],["Red Sea","البحر الأحمر"],["New Valley","الوادي الجديد"],["Matrouh","مطروح"],["North Sinai","شمال سيناء"],["South Sinai","جنوب سيناء"]];
+function fillGov(){var s=document.getElementById("fgov");if(!s)return;var k=s.selectedIndex;s.textContent="";var o0=el("option",0,tr("Select governorate","اختار المحافظة"));o0.value="";s.appendChild(o0);GOV.forEach(function(g){var o=el("option",0,lang==="ar"?g[1]:g[0]);o.value=g[0];s.appendChild(o)});s.selectedIndex=k>0?k:0}
+function updPk(){var e=document.getElementById("fpkv");if(!e)return;var r=document.querySelector("input[name=p]:checked"),sp=r&&r.parentNode.querySelector("span"),ad=[].map.call(document.querySelectorAll("#adds input:checked"),function(x){return x.value}).join(", ");
+e.textContent="";e.appendChild(el("div","fpl",sp?sp.textContent.trim():tr("No package selected yet.","لسه ما اخترتش باكج.")));if(ad)e.appendChild(el("div","fpl",ad));if(TF>0)e.appendChild(el("div","fpl",tr("Transportation ","المواصلات ")+moneyD(TF)));if(DISC>0&&PROMO)e.appendChild(el("div","fpl",tr("Promo ","كود الخصم ")+PROMO.code+" −"+moneyD(DISC)));e.appendChild(el("div","fpl fpt",tr("Total ","الإجمالي ")+document.getElementById("totv").textContent))}
+function updRem(){var e=document.getElementById("frem"),d=document.getElementById("fdep");if(!e||!d)return;var dep=parseFloat(d.value)||0;if(dep<=0){e.textContent="";return}
+var rem=Math.max(LT-dep,0);e.textContent=tr("Remaining after the deposit: ","المتبقي بعد العربون: ")+(lang==="ar"&&LC==="EGP"?rem.toLocaleString("en-US")+" ج.م":LC+" "+rem.toLocaleString("en-US"))}
+function needForm(e){if(owner)return false;var fe=document.getElementById("ferr"),miss=[],f=[["fg","Groom’s name","اسم العريس"],["fb","Bride’s name","اسم العروسة"],["fp","Phone number","رقم التليفون"],["fgov","Governorate","المحافظة"],["floc","Venue","مكان التصوير"]];
+f.forEach(function(x){var i=document.getElementById(x[0]),v=i.value.trim();if(!v||(x[0]==="fp"&&latin(v).replace(/\D/g,"").length<7)){miss.push(tr(x[1],x[2]));i.classList.add("bad")}else i.classList.remove("bad")});
+if(miss.length){e.preventDefault();var msg=tr("Please complete: ","من فضلك كمّل: ")+miss.join(tr(", ","، "));if(fe)fe.textContent=msg;say(msg);var b=document.querySelector("#aform .bad");if(b)b.scrollIntoView({behavior:"smooth",block:"center"});return true}
+if(fe)fe.textContent="";return false}
+function calc(){var o=calc0();updSum();updPk();updRem();updTrn();updDsc();return o}
+function calc0(){var t=0,cur="EGP",p=document.querySelector("input[name=p]:checked");
+if(p){var pp=p.getAttribute("data-p")||"";t+=num(pp);var c=pp.match(/[A-Za-z]{2,4}/);if(c)cur=c[0].toUpperCase()}
+document.querySelectorAll("#adds input:checked").forEach(function(x){t+=num(x.getAttribute("data-p"))});
+TF=transFee();t+=TF;DISC=0;if(PROMO){if(PROMO.forPrice===pkgPrice())DISC=PROMO.discount;else revalPromo()}t-=DISC;LT=t;LC=cur;var out=cur+" "+t.toLocaleString("en-US"),v=document.getElementById("totv");if(v)v.textContent=(lang==="ar"&&cur==="EGP")?t.toLocaleString("en-US")+" ج.م":out;return out}
+function renderTabs(){var t=document.getElementById("tabs");t.textContent="";["Wedding","Engagement"].forEach(function(k){var b=el("button","tabb"+(k===tab?" on":""),nmA(k));b.type="button";b.onclick=function(){tab=k;pk=0;renderTabs();renderChips();calc()};t.appendChild(b)})}
+function refresh(){renderCards();renderTabs();renderChips();renderAdds();applyImages();applyVideo();contacts();render();calc();addonVideo();renderPay();fillGov();updRem()}
+refresh();
+
+var ARS=[[".hero .logo span",0,"نادر ستوديو"],[".hero .est",0,"منذ 2016 · حكايات أفراح بروح سينمائية"],[".hero h1",0,"نادر<br>ستوديو"],[".hero .t1",0,"مصوّر أفراح وخطوبة فاخر."],[".hero .t2",0,"بنلتقط حكايات هتعيشها من جديد للأبد."],
+[".cta .btn",0,"شوف أعمالي"],[".cta .btn",1,"احجز حكايتك"],[".sc",0,"مرّر"],
+[".about h2",0,"أهلاً، أنا <em>نادر</em>."],
+[".about p",0,"قضيت آخر عشر سنين وأنا بتعلّم إن الفرح بيدوم يوم واحد، لكن إحساس الناس لما يرجعوا يشوفوه لازم يفضل طول العمر."],
+[".about p",1,"شغلي مش عن الوقفات المتصنّعة. هو عن الإيد اللي بتترعش قبل الكلمة، والضحكة اللي بتكسر التوتر، والنظرة الهادية في وسط الزحمة."],
+[".about p",2,"كل صورة بسلّمها مصنوعة عشان تحسّسك بنفس إحساس اللحظة وقت ما حصلت: صادقة، وسينمائية، وبتاعتك للأبد."],
+[".about .btn",0,"ابدأ حكايتك"],
+[".port .wrap>.lab",0,"أعمالي"],[".port h2",0,"معرض للحظات لا تتكرر."],[".port .note",0,"اضغط على القسم لفتح صوره."],
+[".av .wrap>.lab",0,"المواعيد"],[".av h2",0,"اختار ميعادك."],[".av .box .note",0,"الأيام المشطوبة محجوزة بالفعل."],
+["#addw .pick",0,"إضافات"],[".tot span",0,"الإجمالي"],
+[".ct .wrap>.lab",0,"الحجز"],[".ct h2",0,"يلا نصنع حاجة متتنسيش."],[".ct h3",0,"جاهز تحكي حكايتك؟"],[".ct .box p",0,"تواصل بالطريقة اللي تريحك. كل رسالة بيجيلها رد شخصي خلال 24 ساعة."],
+["#wa span",0,"واتساب"],["#ig span",0,"إنستجرام"],["#ph span",0,"اتصال"],
+[".notes h3",0,"ملاحظات"],[".notes li",0,"العربون غير قابل للاسترداد."],[".notes li",1,"التسليم خلال 25 إلى 30 يوم."],[".notes li",2,"الساعة الإضافية = 1000 جنيه."],[".notes li",3,"مصور إضافي = 1,500 جنيه."],[".notes li",4,"استلام البرومو بعد 45 يوم."],
+[".pay h3",0,"العربون"],[".pay .nbox p",0,"أكّد حجزك بدفع العربون عن طريق:"],["#cnote",0,"اللي اخترته (الباكج والإضافات والإجمالي والميعاد) بيتبعت مع رسالتك. وعلى إنستجرام بيتنسخ لوحده، فقط الصقه في المحادثة."],
+[".ftitle",0,"بيانات الحجز"],["label[for=fb]",0,"اسم العروسة"],["label[for=fg]",0,"اسم العريس"],["label[for=fp]",0,"رقم التليفون"],["label[for=fgov]",0,"المحافظة"],["label[for=floc]",0,"مكان التصوير"],["#fpkl",0,"الباكج اللي اخترته"],["label[for=fdep]",0,"العربون اللي هتدفعه (ج.م)"],
+["label[for=fpr]",0,"كود الخصم"],["#fpa",0,"تطبيق"],
+["#cnl",0,"ملاحظات (اختياري)"],
+[".steps li",0,"<b>1</b>اختار يوم"],[".steps li",1,"<b>2</b>اختار الباكج"],[".steps li",2,"<b>3</b>ابعت طلبك"],
+["#wa2",0,"ابعت طلبي على واتساب"],["#ig2",0,"أو ابعته على إنستجرام"],["#sendhint",0,"واتساب بيفتح وطلبك مكتوب جاهز. بس دوس إرسال. وعلى إنستجرام بيتنسخ لوحده، فقط الصقه في المحادثة."],
+["footer",0,"نادر ستوديو · © 2026 جميع الحقوق محفوظة"],["#lbx",0,"إغلاق ✕"]];
+var langBtn=el("button","eui lang","عربي");langBtn.type="button";langBtn.setAttribute("aria-label","Language");
+function setLang(l){var ar=l==="ar";
+if(ar!==(langApplied==="ar")){ARS.forEach(function(r){var e=document.querySelectorAll(r[0])[r[1]];if(!e)return;if(ar){e.setAttribute("data-en",e.innerHTML);e.innerHTML=r[2]}else if(e.hasAttribute("data-en")){e.innerHTML=e.getAttribute("data-en");e.removeAttribute("data-en")}});langApplied=l}
+lang=l;var h=document.documentElement;h.lang=l;h.dir=ar?"rtl":"ltr";
+document.getElementById("pv").textContent=ar?"›":"‹";document.getElementById("nx").textContent=ar?"‹":"›";
+langBtn.textContent=ar?"English":"عربي";var cn=document.getElementById("cn");if(cn)cn.placeholder=ar?"فيه حاجة عايزنا نعرفها؟ اكتب ملاحظاتك أو طلباتك هنا.":"Anything we should know? Add your notes or requests here.";var keep=[].map.call(document.querySelectorAll("#adds input:checked"),function(x){return x.value});refresh();document.querySelectorAll("#adds input").forEach(function(x){if(keep.indexOf(x.value)>-1)x.checked=true});calc();
+var a=document.getElementById("pk"),b=document.getElementById("pk2");
+if(sel){a.textContent=fmt(sel)}else{a.textContent=tr("Choose a day","اختار يوم");b.textContent=tr("Then pick a package and send it on WhatsApp below.","بعدها اختار الباكج وابعت طلبك على واتساب.")}
+try{localStorage.setItem("lang",l)}catch(e){}}
+langBtn.onclick=function(){setLang(langApplied==="ar"?"en":"ar")};document.body.appendChild(langBtn);
+try{if(localStorage.getItem("lang")==="ar")setLang("ar")}catch(e){}
+
+["fp","fdep"].forEach(function(id){var x=document.getElementById(id);x.addEventListener("input",function(){var v=latin(x.value);if(v!==x.value)x.value=v})});
+document.getElementById("fdep").addEventListener("input",updRem);
+if(sbOn){document.getElementById("promo").style.display="";document.getElementById("fpa").addEventListener("click",applyPromo);
+document.getElementById("fpr").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();applyPromo()}});
+document.getElementById("fpr").addEventListener("input",function(){if(PROMO){PROMO=null;pmsg("");calc()}})}document.getElementById("fgov").addEventListener("change",calc);
+document.querySelectorAll("#aform input,#aform select").forEach(function(x){["input","change"].forEach(function(ev){x.addEventListener(ev,function(){x.classList.remove("bad")})})});if(parseFloat(SITE.deposit)>0)document.getElementById("fdep").value=SITE.deposit;updRem();
+loadSheet();loadBlocked();setInterval(function(){loadSheet();loadBlocked()},120000);document.addEventListener("visibilitychange",function(){if(!document.hidden){loadSheet();loadBlocked()}});
+</script>
+
+
+</body></html>

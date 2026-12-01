@@ -1,0 +1,13 @@
+/* Connection settings for Supabase (the database behind the promo codes, blocked days and bookings).
+   Both values are PUBLIC by design: they are safe on a website because the database rules decide
+   what each person is allowed to do.
+   NEVER paste the "service_role" or "secret" key here.
+
+   Fill them in once:
+     url : the Project URL from Supabase (Project Settings > API), like  https://abcdxyz.supabase.co
+     key : the "anon" / "publishable" key from the same page
+*/
+window.SUPABASE_CONFIG = {
+  url: "https://xfvuwefekjyabhaedqaw.supabase.co",
+  key: "sb_publishable_zncO20sklhkAFAdbtLASjA_uHfBcQOz"
+};
